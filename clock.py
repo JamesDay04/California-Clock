@@ -139,11 +139,11 @@ class StudyTimer:
 
 def add_controls(window):
     timer = StudyTimer()
-    bg, cream, gold = "#192e29", "#fff0d6", "#f4bd77"
+    bg, ink, primary = "#18191c", "#f1f2f4", "#ffffff"
     bar = tk.Frame(window, bg=bg, padx=14, pady=12)
     bar.pack(side="bottom", fill="x")
-    status = tk.Label(bar, bg=bg, fg=cream, anchor="w", font=("DejaVu Sans", -14, "bold"))
-    countdown = tk.Label(bar, bg=bg, fg=gold, font=("DejaVu Sans Mono", -25, "bold"))
+    status = tk.Label(bar, bg=bg, fg=ink, anchor="w", font=("DejaVu Sans", -14, "bold"))
+    countdown = tk.Label(bar, bg=bg, fg=primary, font=("DejaVu Sans Mono", -25, "bold"))
 
     def refresh():
         old = timer.phase
@@ -157,7 +157,7 @@ def add_controls(window):
         status.config(text=label)
         minutes, seconds = divmod(ceil(timer.remaining), 60)
         countdown.config(text=f"{minutes:02}:{seconds:02}",
-                         fg="#a5dfc9" if timer.phase == "Rest" else gold)
+                         fg="#b8dfff" if timer.phase == "Rest" else primary)
         action.config(text="Resume" if paused else "Pause" if timer.deadline else "Start")
 
     def start_pause():
@@ -169,9 +169,10 @@ def add_controls(window):
         refresh()
 
     style = dict(font=("DejaVu Sans", -14, "bold"), relief="flat", bd=0,
-                 cursor="hand2", pady=8, highlightbackground=bg)
-    action = tk.Button(bar, command=start_pause, bg=gold, fg=bg, width=8, **style)
-    clear = tk.Button(bar, text="Reset", command=reset, bg="#354d43", fg=cream, width=6, **style)
+                 cursor="hand2", pady=8, highlightbackground=bg, highlightcolor="#86bcff",
+                 activebackground="#d7dbe2", activeforeground=bg)
+    action = tk.Button(bar, command=start_pause, bg=primary, fg=bg, width=8, **style)
+    clear = tk.Button(bar, text="Reset", command=reset, bg="#393b41", fg=ink, width=6, **style)
     clear.pack(side="right")
     action.pack(side="right", padx=8)
     countdown.pack(side="right", padx=8)
