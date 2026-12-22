@@ -1,4 +1,4 @@
-"""California clock. Space previews the other scene. Escape restores live mode."""
+"""California clock with automatic day and night scenes."""
 import tkinter as tk
 from datetime import datetime
 from math import sin, pi, ceil
@@ -187,13 +187,12 @@ def main():
     refresh = add_controls(window)
     canvas = tk.Canvas(window, highlightthickness=0)
     canvas.pack(fill="both", expand=True)
-    preview = False
     previous = None
 
     def draw():
         nonlocal previous
         now = datetime.now()
-        scene = (canvas.winfo_width(), canvas.winfo_height(), is_night(now.hour) != preview)
+        scene = (canvas.winfo_width(), canvas.winfo_height(), is_night(now.hour))
         if min(scene[:2]) < 2:
             return
         if scene != previous:
@@ -202,22 +201,12 @@ def main():
         canvas.itemconfigure("time", text=now.strftime("%H:%M:%S"))
         canvas.itemconfigure("date", text=now.strftime("%A  ·  %d %B").upper())
 
-    def toggle(event):
-        nonlocal preview
-        if event.keysym == "space" and isinstance(event.widget, tk.Button):
-            return
-        preview = not preview if event.keysym == "space" else False
-        window.title("California Clock — Preview · Esc to return" if preview else "California Clock")
-        draw()
-
     def tick():
         draw()
         refresh()
         window.after(200, tick)
 
     window.title("California Clock")
-    window.bind("<space>", toggle)
-    window.bind("<Escape>", toggle)
     canvas.bind("<Configure>", lambda event: draw())
     tick()
     window.mainloop()
